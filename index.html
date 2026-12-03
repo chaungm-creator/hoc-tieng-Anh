@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học tiếng Anh theo dạng IELTS</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5b6478;--ac:#2f5bea;--ok:#12805c;--bad:#c0392b;--bd:#dde1ea;--hl:#eaf0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#9aa3b8;--ac:#7c9cff;--ok:#4cc79a;--bad:#ff8a7a;--bd:#2c3348;--hl:#232b44}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#9aa3b8;--ac:#7c9cff;--ok:#4cc79a;--bad:#ff8a7a;--bd:#2c3348;--hl:#232b44}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 2px}h2{font-size:1.15rem;margin:0 0 8px}
+.sub{color:var(--mu);margin:0 0 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+nav button{flex:1;min-width:70px}
+button,select{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.q{margin:10px 0}.q label{display:block;padding:4px 8px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--hl)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+textarea{width:100%;min-height:220px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.tag{display:inline-block;background:var(--hl);color:var(--ac);border-radius:999px;padding:1px 10px;font-size:.8rem}
+.mu{color:var(--mu);font-size:.9rem}
+.pass{background:var(--hl);padding:10px 12px;border-radius:10px}
+details{margin:8px 0}summary{cursor:pointer;color:var(--ac)}
+.big{font-size:1.6rem;font-variant-numeric:tabular-nums}
+a{color:var(--ac)}
+.hide{display:none}
+</style>
+</head>
+<body><div class="w">
+<h1>Học tiếng Anh theo dạng IELTS</h1>
+<p class="sub">Nghe – Nói – Đọc – Viết. Bài luyện tự soạn theo cấu trúc đề IELTS, trình độ B1–B2. <span id="sc" class="tag"></span></p>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const sv={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Dữ liệu bài học (tự soạn theo dạng đề IELTS) ---------- */
+const LISTEN=[
+{t:"Part 1 – Đặt phòng học ở thư viện",text:"Hello, I’d like to book a study room for Thursday. Certainly. Which room would you like? Room four, please, the one with the whiteboard. Room four is free from two to four in the afternoon. That’s perfect. And could I have your student number? Yes, it’s seven, three, five, nine, one. Thank you. Please remember that rooms must be cancelled twenty-four hours in advance.",
+qs:[{q:"Ngày đặt phòng?",o:["Tuesday","Thursday","Saturday"],a:1},{q:"Số phòng?",o:["Room 2","Room 4","Room 14"],a:1},{q:"Giờ có phòng?",o:["2–4 p.m.","4–6 p.m.","10–12 a.m."],a:0},{q:"Phải hủy trước bao lâu?",o:["12 giờ","24 giờ","48 giờ"],a:1}]},
+{t:"Part 4 – Bài giảng: vườn trên mái nhà",text:"Today I’d like to talk about rooftop gardens in big cities. Firstly, they reduce the temperature of buildings in summer, which saves energy. Secondly, they absorb rainwater, so there is less flooding in the streets. However, the main problem is cost. Installing a rooftop garden can be three times more expensive than a normal roof. Despite this, many cities now offer tax benefits to encourage owners.",
+qs:[{q:"Lợi ích thứ nhất?",o:["Giảm nhiệt độ tòa nhà","Tăng giá nhà","Giảm tiếng ồn"],a:0},{q:"Lợi ích thứ hai?",o:["Lọc không khí","Hấp thụ nước mưa","Tạo việc làm"],a:1},{q:"Vấn đề chính?",o:["Thiếu nước","Chi phí cao","Thiếu ánh sáng"],a:1},{q:"Nhiều thành phố khuyến khích bằng cách nào?",o:["Ưu đãi thuế","Cho vay không lãi","Miễn phí cây"],a:0}]}];
+const READ={t:"Reading – Giấc ngủ của học sinh",text:"Many schools around the world have experimented with later start times. Researchers argue that teenagers naturally fall asleep later than adults because their body clocks change during puberty. When classes begin at 8.30 instead of 7.30, studies report higher attendance and fewer car accidents among students. Critics, however, point out that later schedules make it harder for parents to arrange transport and for students to join afternoon activities. Some schools have therefore tried a compromise: starting the first lesson with a short, relaxed activity rather than a demanding subject. So far, the evidence suggests that the benefits depend more on how many hours of sleep students actually get than on the exact time the bell rings.",
+qs:[{q:"Thanh thiếu niên tự nhiên đi ngủ muộn hơn người lớn.",o:["True","False","Not Given"],a:0},{q:"Học sinh bắt đầu học muộn hơn thì điểm thi cao hơn rõ rệt.",o:["True","False","Not Given"],a:2},{q:"Giờ học muộn gây khó cho việc đưa đón của phụ huynh.",o:["True","False","Not Given"],a:0},{q:"Tất cả các trường đã áp dụng giờ học muộn.",o:["True","False","Not Given"],a:1},{q:"Ý chính của đoạn cuối là gì?",o:["Giờ chuông quan trọng hơn số giờ ngủ","Số giờ ngủ thực tế quan trọng hơn giờ chuông","Nên bỏ các hoạt động buổi chiều"],a:1}]};
+const SPEAK=[
+{p:"Part 1",q:["What do you do — do you work or study?","Do you enjoy cooking? Why or why not?","How often do you use public transport?","What kind of weather do you like?"]},
+{p:"Part 2",q:["Describe a place you have visited that you would like to go back to. You should say: where it is, when you went there, what you did there, and explain why you want to return."]},
+{p:"Part 3",q:["Why do some people prefer to travel alone?","How has tourism changed the way cities look?","Do you think people travel too much these days?"]}];
+const WRITE=[
+{t:"Task 2 – Ý kiến",q:"Some people think that children should start learning a foreign language at primary school, while others believe it is better to start at secondary school. Discuss both views and give your own opinion. Write at least 250 words.",n:250},
+{t:"Task 2 – Ưu/nhược điểm",q:"More and more people work from home. Do the advantages of this trend outweigh the disadvantages? Write at least 250 words.",n:250},
+{t:"Task 1 – Mô tả biểu đồ",q:"The chart shows the percentage of households with internet access in three countries from 2005 to 2020. Summarise the information by selecting and reporting the main features. Write at least 150 words.",n:150}];
+
+/* ---------- Giọng đọc & ghi âm ---------- */
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text,rate=1){if(!('speechSynthesis' in window)){alert('Trình duyệt chưa hỗ trợ đọc giọng nói.');return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}
+
+/* ---------- Tiện ích bài trắc nghiệm ---------- */
+function quiz(box,qs,key){
+const form=document.createElement('div');
+qs.forEach((it,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<div><b>'+(i+1)+'.</b> '+it.q+'</div>'+it.o.map((o,j)=>'<label><input type="radio" name="'+key+i+'" value="'+j+'"> '+o+'</label>').join('')+'<div class="fb mu"></div>';form.appendChild(d)});
+const b=document.createElement('button');b.className='p';b.textContent='Kiểm tra';
+const res=document.createElement('div');res.className='row';
+b.onclick=()=>{let ok=0;form.querySelectorAll('.q').forEach((d,i)=>{const c=d.querySelector('input:checked');const fb=d.querySelector('.fb');
+const right=c&&+c.value===qs[i].a;if(right)ok++;fb.innerHTML=right?'<span class="ok">Đúng</span>':'<span class="bad">Sai</span> – đáp án: '+qs[i].o[qs[i].a]});
+res.innerHTML='<b>Điểm: '+ok+'/'+qs.length+'</b>';const s=sv.get('scores',{});s[key]=Math.max(s[key]||0,ok);sv.set('scores',s);showScore()};
+box.append(form,b,res)}
+function showScore(){const s=sv.get('scores',{});const n=Object.values(s).reduce((a,b)=>a+b,0);$('#sc').textContent=n?('Tổng điểm đã đạt: '+n):''}
+
+/* ---------- Các tab ---------- */
+const TABS={
+nghe(m){m.innerHTML='<p class="mu">Bấm Nghe, chỉ nghe một lần rồi trả lời. Có thể đổi tốc độ. Xem bản ghi sau khi làm xong.</p>';
+LISTEN.forEach((x,i)=>{const c=document.createElement('div');c.className='card';
+c.innerHTML='<h2>'+x.t+'</h2><div class="row"><button class="p play">Nghe</button><button class="stop">Dừng</button><select class="sp"><option value="0.8">Chậm</option><option value="1" selected>Bình thường</option><option value="1.15">Nhanh</option></select></div><div class="qb"></div><details><summary>Xem bản ghi</summary><div class="pass">'+x.text+'</div></details>';
+c.querySelector('.play').onclick=()=>say(x.text,+c.querySelector('.sp').value);c.querySelector('.stop').onclick=()=>speechSynthesis.cancel();
+quiz(c.querySelector('.qb'),x.qs,'L'+i);m.appendChild(c)})},
+doc(m){const c=document.createElement('div');c.className='card';
+c.innerHTML='<h2>'+READ.t+'</h2><div class="pass">'+READ.text+'</div><div class="row"><button class="play">Nghe đọc bài này</button></div><div class="qb"></div><p class="mu">Mẹo: gạch từ khóa trong câu hỏi, tìm từ đồng nghĩa trong bài. Not Given nghĩa là bài không nói tới.</p>';
+c.querySelector('.play').onclick=()=>say(READ.text,0.95);quiz(c.querySelector('.qb'),READ.qs,'R0');m.appendChild(c)},
+noi(m){
+SPEAK.forEach((s,i)=>{const c=document.createElement('div');c.className='card';
+c.innerHTML='<h2><span class="tag">'+s.p+'</span></h2>'+s.q.map(q=>'<div class="q"><span class="t">'+q+'</span> <button class="hr">Nghe câu hỏi</button></div>').join('');
+c.querySelectorAll('.hr').forEach(b=>b.onclick=()=>say(b.parentNode.querySelector('.t').textContent));m.appendChild(c)});
+const r=document.createElement('div');r.className='card';
+r.innerHTML='<h2>Luyện nói</h2><p class="mu">Bấm Ghi âm, trả lời bằng tiếng Anh. Trang sẽ ghi lại lời bạn (cần Chrome hoặc Edge và cho phép micro) rồi đếm từ, tốc độ nói.</p><div class="row"><button class="p rec">Ghi âm</button><button class="stp">Dừng</button><span class="big" id="tm">0:00</span></div><div class="pass" id="tr">(lời bạn nói sẽ hiện ở đây)</div><div id="st" class="mu"></div>';
+m.appendChild(r);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rc=null,t0=0,iv=null,txt='';
+const stop=()=>{if(rc)rc.stop();clearInterval(iv)};
+r.querySelector('.stp').onclick=stop;
+r.querySelector('.rec').onclick=()=>{if(!SR){$('#st',r).textContent='Trình duyệt chưa hỗ trợ nhận dạng giọng nói. Hãy dùng Chrome hoặc Edge.';return}
+rc=new SR();rc.lang='en-GB';rc.continuous=true;rc.interimResults=true;txt='';t0=Date.now();
+iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tm',r).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
+rc.onresult=e=>{let f='',p='';for(let i=0;i<e.results.length;i++){(e.results[i].isFinal?(f+=e.results[i][0].transcript+' '):(p+=e.results[i][0].transcript))}txt=f;$('#tr',r).textContent=f+p};
+rc.onerror=e=>{$('#st',r).textContent='Lỗi micro hoặc nhận dạng: '+e.error;clearInterval(iv)};
+rc.onend=()=>{clearInterval(iv);const w=(txt.trim().split(/\s+/).filter(Boolean)).length;const sec=Math.max(1,(Date.now()-t0)/1000);
+$('#st',r).textContent='Số từ: '+w+' · Tốc độ: '+Math.round(w/sec*60)+' từ/phút (thường 110–150 là tự nhiên). Part 2 nên nói gần 2 phút.'};
+rc.start()}},
+viet(m){
+const wrap=document.createElement('div');
+WRITE.forEach((w,i)=>{const c=document.createElement('div');c.className='card';
+c.innerHTML='<h2>'+w.t+'</h2><div class="pass">'+w.q+'</div><textarea placeholder="Viết bài của bạn ở đây (tự động lưu)"></textarea><div class="row"><span>Số từ: <b class="wc">0</b>/'+w.n+'</span><button class="tmr">Bắt đầu 40 phút</button><span class="big tv"></span></div>';
+const ta=c.querySelector('textarea');ta.value=sv.get('w'+i,'');
+const upd=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;const e=c.querySelector('.wc');e.textContent=n;e.className='wc '+(n>=w.n?'ok':'bad');sv.set('w'+i,ta.value)};
+ta.oninput=upd;upd();let iv=null;
+c.querySelector('.tmr').onclick=()=>{clearInterval(iv);let s=(i==2?20:40)*60;iv=setInterval(()=>{s--;c.querySelector('.tv').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)clearInterval(iv)},1000)};
+wrap.appendChild(c)});
+m.appendChild(wrap);
+const g=document.createElement('div');g.className='card';
+g.innerHTML='<h2>Cấu trúc gợi ý (Task 2)</h2><p><b>Mở bài</b> (2 câu): diễn đạt lại đề + nêu quan điểm.<br><b>Thân bài 1</b>: ý chính + giải thích + ví dụ.<br><b>Thân bài 2</b>: ý chính + giải thích + ví dụ.<br><b>Kết bài</b>: tóm lại, nhắc lại quan điểm.</p><p class="mu">Tự chấm: đủ ý chưa (Task Response)? mạch lạc, có từ nối (Coherence)? từ vựng đa dạng? ngữ pháp đa dạng, ít lỗi?</p>';
+m.appendChild(g)},
+nguon(m){m.innerHTML='<div class="card"><h2>Nguồn luyện thêm (chính thống, miễn phí)</h2><p class="mu">Để tôn trọng bản quyền, các bài ở đây do tôi soạn theo dạng đề IELTS. Bài thật và đề mẫu có ở các trang sau:</p><p><a href="https://www.ielts.org/for-test-takers/sample-test-questions" target="_blank" rel="noopener">IELTS.org – Sample test questions</a><br><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-preparation-materials" target="_blank" rel="noopener">British Council – Free IELTS preparation</a><br><a href="https://ielts.idp.com/prepare/free-ielts-practice-tests" target="_blank" rel="noopener">IDP – Free practice tests</a></p><p class="mu">Bạn gửi cho tôi nội dung bài bạn có quyền dùng (đoạn văn, transcript), tôi sẽ thêm vào trang này.</p></div>'}};
+const NAMES=[['nghe','Nghe'],['noi','Nói'],['doc','Đọc'],['viet','Viết'],['nguon','Nguồn']];
+function go(k){$('#main').innerHTML='';if('speechSynthesis' in window)speechSynthesis.cancel();TABS[k]($('#main'));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+NAMES.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>go(k);$('#nav').appendChild(b)});
+showScore();go('nghe');
+</script>
+</body></html>
